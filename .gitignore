@@ -3,7 +3,6 @@ undodir/**
 undodir/
 
 plugin/packer_compiled.lua
-lazy-lock.json
 plug-dev.lua
 spell
 .DS_Store
