@@ -252,7 +252,9 @@ return {
       local dap = require("dap")
       local ui = require("dapui")
 
-      dap.set_log_level("DEBUG")
+      -- WARN, not DEBUG: DEBUG logs every DAP message to stdpath("state")/dap.log
+      -- for good, so the file only grows. Raise it while debugging an adapter.
+      dap.set_log_level("WARN")
 
       -- Breakpoint signs: distinct glyphs per type so you can tell them apart at a glance
       vim.fn.sign_define("DapBreakpoint",          { text = "●", texthl = "DiagnosticError",   linehl = "", numhl = "" })

@@ -3,9 +3,10 @@ vim.g.loaded_netrwPlugin = 1
 
 vim.opt.fillchars = { eob = " " } -- hide the ~ end-of-buffer markers
 vim.o.termguicolors = true
--- Colorscheme is applied by the onedark.nvim plugin (see lua/plugins/ui.lua);
--- it must load before being set, so it can't be applied here (pre-lazy).
-vim.o.syntax = "on"
+-- Colorscheme is applied by github-nvim-theme (see lua/plugins/ui.lua); it must
+-- load before being set, so it can't be applied here (pre-lazy). No
+-- `syntax = "on"`: Neovim enables it by default, and treesitter does the
+-- highlighting anyway.
 vim.o.errorbells = false
 -- smartcase only kicks in when ignorecase is set; without it /Foo was still
 -- case-sensitive and smartcase was a no-op.
@@ -20,7 +21,8 @@ vim.o.winborder = "rounded"
 -- buffer, so every file actually opened still created a swapfile.
 vim.o.swapfile = false
 vim.o.backup = false
-vim.o.undodir = vim.fn.stdpath("config") .. "/undodir"
+-- No undodir: the default is stdpath("state")/undo (~/.local/state/nvim/undo),
+-- which keeps undo history out of the config repo.
 vim.o.undofile = true
 vim.o.incsearch = true
 vim.o.hidden = true
