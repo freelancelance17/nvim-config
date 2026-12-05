@@ -11,8 +11,9 @@ return {
     dependencies = {
       "saghen/blink.cmp",
       {
-        "williamboman/mason.nvim",
-        dependencies = { "williamboman/mason-lspconfig.nvim" },
+        -- mason moved from williamboman/ to the mason-org GitHub org.
+        "mason-org/mason.nvim",
+        dependencies = { "mason-org/mason-lspconfig.nvim" },
       },
     },
     config = function()

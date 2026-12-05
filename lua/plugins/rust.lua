@@ -5,7 +5,10 @@ return {
   -- replaces the archived simrat39/rust-tools.nvim
   {
     "mrcjkb/rustaceanvim",
-    version = "^5",
+    -- ^9 needs Neovim 0.12. v6-v9 breaking changes checked: none touch this
+    -- config (dropped tools.edition, rust-analyzer.json, ra-multiplex, and
+    -- .vscode/settings.json support).
+    version = "^9",
     lazy = false,
     ft = { "rust" },
     config = function()
@@ -51,7 +54,8 @@ return {
         },
 
         server = {
-          capabilities = require("blink.cmp").get_lsp_capabilities(),
+          -- No capabilities: rustaceanvim 6+ merges vim.lsp.config("*"), where
+          -- blink.cmp registers its completion capabilities (see lsp.lua).
 
           on_attach = function(client, bufnr)
             -- Enable inlay hints for this buffer
@@ -246,7 +250,7 @@ return {
       "rcarriga/nvim-dap-ui",
       "theHamsta/nvim-dap-virtual-text",
       "nvim-neotest/nvim-nio",
-      "williamboman/mason.nvim",
+      "mason-org/mason.nvim",
     },
     config = function()
       local dap = require("dap")
