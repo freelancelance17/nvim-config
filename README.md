@@ -13,7 +13,7 @@ TypeScript/web**, built on [lazy.nvim](https://github.com/folke/lazy.nvim).
 | Neovim **0.12+** | config uses 0.12 APIs; treesitter `main` branch needs it |
 | `git` | lazy.nvim clones plugins |
 | `ripgrep` (`rg`) | Telescope live-grep / grep-string |
-| C compiler + `make` | builds treesitter parsers and LuaSnip's jsregexp |
+| C compiler | builds treesitter parsers |
 | **`tree-sitter` CLI** | nvim-treesitter `main` builds parsers with it (install via `npm i -g tree-sitter-cli`) |
 | `node` + `npm` | some LSP servers; source of the tree-sitter CLI |
 | `rustup` / `cargo` + `rust-analyzer` | Rust toolchain (rustaceanvim) |
@@ -54,7 +54,7 @@ lazy packages directly**; patch them via a plugin spec `build` hook instead.
 
 ## Key plugins
 
-- **Completion / snippets** — [blink.cmp](https://github.com/saghen/blink.cmp) + LuaSnip
+- **Completion / snippets** — [blink.cmp](https://github.com/saghen/blink.cmp) + friendly-snippets
 - **LSP** — nvim-lspconfig + Mason (pyright, ruff, jedi, ts_ls); **rustaceanvim**
   for Rust and **roslyn.nvim** for C#
 - **Treesitter** — nvim-treesitter (`main` branch) for highlighting

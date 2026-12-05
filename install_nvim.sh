@@ -29,7 +29,7 @@ have() { command -v "$1" >/dev/null 2>&1; }
 #                    branch, which only supports 0.12
 #   git            - lazy.nvim clones plugins
 #   ripgrep (rg)   - telescope live_grep / grep_string
-#   C compiler     - builds tree-sitter parsers and LuaSnip's jsregexp
+#   C compiler     - builds tree-sitter parsers
 #   tree-sitter    - REQUIRED: nvim-treesitter `main` builds parsers with the
 #                    tree-sitter CLI (the old branch only needed a C compiler)
 #   node + npm     - some LSP servers; also the easiest source of the

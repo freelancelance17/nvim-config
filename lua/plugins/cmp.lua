@@ -9,21 +9,13 @@ return {
     "saghen/blink.cmp",
     version = "*",
     event = "InsertEnter",
-    dependencies = {
-      -- Snippets: LuaSnip + the friendly-snippets library (includes Rust)
-      {
-        "L3MON4D3/LuaSnip",
-        version = "v2.*",
-        build = "make install_jsregexp",
-        dependencies = { "rafamadriz/friendly-snippets" },
-        config = function()
-          require("luasnip.loaders.from_vscode").lazy_load()
-        end,
-      },
-    },
+    -- Snippets: blink's built-in engine (Neovim's vim.snippet) loads the
+    -- friendly-snippets library (includes Rust) straight from the runtimepath.
+    -- LuaSnip used to sit in between; with no custom LuaSnip snippets in this
+    -- config it only added a `make install_jsregexp` build step.
+    dependencies = { "rafamadriz/friendly-snippets" },
     opts = {
-      -- Use LuaSnip as the snippet engine so friendly-snippets work
-      snippets = { preset = "luasnip" },
+      snippets = { preset = "default" },
 
       keymap = {
         -- default preset: <C-n>/<C-p> select, <C-space> toggle, <C-e> hide,
