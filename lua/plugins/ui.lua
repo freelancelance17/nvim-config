@@ -2,16 +2,56 @@ if not require("features").plugins.ui then return {} end
 
 return {
   -- Themes
-  -- nightfox.nvim is the active colorscheme. lazy=false + high priority so it
-  -- loads and applies before other UI plugins render. Other styles ship in the
-  -- same plugin: dayfox, dawnfox, duskfox, nordfox, terafox, carbonfox.
+  -- github-nvim-theme is the active colorscheme: a faithful port of GitHub's
+  -- own VS Code themes (same palettes, primer-derived). lazy=false + high
+  -- priority so it loads and applies before other UI plugins render.
+  --
+  -- `name = "github-theme"` is required: the repo directory would otherwise be
+  -- "github-nvim-theme", but the Lua module it exposes is "github-theme", and
+  -- lazy.nvim resolves `require` against the directory name.
+  --
+  -- Variants (all installed, switch with `:colorscheme <name>`):
+  --   github_dark_dimmed  github_dark  github_dark_default  github_dark_high_contrast
+  --   github_light        github_light_default              github_light_high_contrast
+  --   plus colorblind / tritanopia pairs for each side.
   {
-    "EdenEast/nightfox.nvim",
+    "projekt0n/github-nvim-theme",
+    name = "github-theme",
     lazy = false,
     priority = 1000,
     config = function()
+      require("github-theme").setup({
+        options = {
+          -- Blank out the `~` filler column past the last line; edgy/neo-tree
+          -- panels look cluttered with it.
+          hide_end_of_buffer = true,
+          terminal_colors = true,
+          -- Floats/sidebars keep the same background as the editor. The
+          -- default darkens them, which fights the rounded 1-cell-padded
+          -- float styling this config sets globally.
+          darken = {
+            floats = false,
+            sidebars = { enable = false },
+          },
+          styles = {
+            comments = "italic",
+            keywords = "NONE",
+            functions = "NONE",
+            variables = "NONE",
+          },
+        },
+      })
+      vim.cmd("colorscheme github_dark_dimmed")
+    end,
+  },
+  -- nightfox stays installed but lazy (previous active theme, carbonfox).
+  -- Load a style on demand with `:colorscheme carbonfox` — others in the same
+  -- plugin: dayfox, dawnfox, duskfox, nordfox, terafox, nightfox.
+  {
+    "EdenEast/nightfox.nvim",
+    lazy = true,
+    config = function()
       require("nightfox").setup({})
-      vim.cmd("colorscheme carbonfox")
     end,
   },
   -- ursala is your own theme, kept available but lazy (load via `:colorscheme

@@ -37,13 +37,21 @@ return {
         -- Match the old cmp doc-scroll bindings
         ["<C-f>"] = { "scroll_documentation_down", "fallback" },
         ["<C-S-f>"] = { "scroll_documentation_up", "fallback" },
+        -- Release <C-k> so llama.nvim can use it for accept-word. The default
+        -- preset points it at show_signature, which is a no-op here anyway
+        -- (signature = false below; noice renders signature help).
+        ["<C-k>"] = {},
       },
 
       completion = {
         -- Auto-show the documentation popup next to the menu
         documentation = { auto_show = true, auto_show_delay_ms = 200 },
-        -- Greyed-out inline preview of the first suggestion (was cmp ghost_text)
-        ghost_text = { enabled = true },
+        -- Ghost text is off: llama.nvim renders its FIM suggestion as virtual
+        -- text at the same spot, and two greyed-out previews fighting over the
+        -- cursor line is unreadable. The completion menu still previews the
+        -- selected item; only the inline echo is gone. Flip back to true if
+        -- you disable features.plugins.llama.
+        ghost_text = { enabled = false },
         menu = {
           draw = {
             -- kind icon | label | source label (mirrors the old [LSP]/[Snip] menu)

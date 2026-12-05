@@ -13,6 +13,27 @@ return {
       local codelldb_path = mason_path .. "/packages/codelldb/extension/adapter/codelldb"
       local liblldb_path = mason_path .. "/packages/codelldb/extension/lldb/lib/liblldb.dylib"
 
+      -- Locate the toolchain's proc-macro server.
+      --
+      -- Mason's rust-analyzer is a *standalone* build, which normally starts
+      -- its proc-macro server by re-invoking itself as `rust-analyzer
+      -- proc-macro`. That subcommand doesn't exist in this build and Mason
+      -- ships no `rust-analyzer-proc-macro-srv` beside the binary, so there is
+      -- nothing to launch and every proc macro (tokio::main, sqlx::query!,
+      -- derives) fails with "proc-macro-srv is not running".
+      --
+      -- The sysroot has a working one. It must match the *rustc* that compiled
+      -- the proc-macro crates — not the rust-analyzer version — so derive it
+      -- from `rustc --print sysroot` rather than hardcoding a toolchain.
+      local proc_macro_srv = nil
+      local sysroot = vim.fn.system({ "rustc", "--print", "sysroot" })
+      if vim.v.shell_error == 0 then
+        local candidate = vim.trim(sysroot) .. "/libexec/rust-analyzer-proc-macro-srv"
+        if vim.uv.fs_stat(candidate) then
+          proc_macro_srv = candidate
+        end
+      end
+
       vim.g.rustaceanvim = {
         dap = {
           adapter = require("rustaceanvim.config").get_codelldb_adapter(codelldb_path, liblldb_path),
@@ -109,6 +130,10 @@ return {
               -- Proc macro support (needed for things like tokio::main, derive macros)
               procMacro = {
                 enable = true,
+                -- Explicit path to the sysroot server; see the comment where
+                -- proc_macro_srv is computed above. nil falls back to
+                -- rust-analyzer's own (broken here) discovery.
+                server = proc_macro_srv,
                 ignored = {
                   ["async-trait"] = { "async_trait" },
                   ["napi-derive"] = { "napi" },
