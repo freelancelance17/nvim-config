@@ -56,11 +56,9 @@ return {
         vim.cmd("ToggleTerm")
       end, { desc = "Toggle docked terminal" })
 
-      -- Floating terminal (was vim-floaterm's <leader>ft / t)
+      -- Floating terminal (was vim-floaterm's <leader>ft). The old bare `t` alias
+      -- is gone: it replaced Vim's t{char} "jump till character" motion.
       vim.keymap.set("n", "<leader>ft", function()
-        float_term:toggle()
-      end, { desc = "Toggle float terminal" })
-      vim.keymap.set("n", "t", function()
         float_term:toggle()
       end, { desc = "Toggle float terminal" })
 

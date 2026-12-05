@@ -36,8 +36,7 @@ return {
     "ClaudeCodeCloseAllDiffs",
   },
   keys = {
-    -- <leader>a is shared: <leader>af is LSP code action (lsp.lua) and normal-mode
-    -- <leader>as is ASToggle (autosave.lua), so the upstream focus key moves to
+    -- <leader>a is shared: normal-mode <leader>as is ASToggle (autosave.lua), so the upstream focus key moves to
     -- <leader>ao. Send-selection stays on <leader>as because it's visual-only.
     { "<leader>a", nil, desc = "Claude / actions" },
     { "<leader>ac", "<cmd>ClaudeCode<cr>", desc = "Toggle Claude" },

@@ -67,8 +67,11 @@ return {
       { "<leader>cl", "<cmd>Trouble lsp toggle focus=false<cr>", desc = "LSP Definitions / references / ... (Trouble)" },
       { "<leader>xL", "<cmd>Trouble loclist toggle<cr>", desc = "Location List (Trouble)" },
       { "<leader>xQ", "<cmd>Trouble qflist toggle<cr>", desc = "Quickfix List (Trouble)" },
-      { "}", "<cmd>Trouble symbols prev jump=true<cr>", desc = "Previous symbol" },
-      { "{", "<cmd>Trouble symbols next jump=true<cr>", desc = "Next symbol" },
+      -- ]o / [o ("outline"), not } / {: those are Vim's paragraph motions, and
+      -- the old pair was also reversed (} went to the previous symbol). ]o/[o
+      -- are free; Neovim's default bracket maps cover q l t a b d and space.
+      { "]o", "<cmd>Trouble symbols next jump=true<cr>", desc = "Next symbol" },
+      { "[o", "<cmd>Trouble symbols prev jump=true<cr>", desc = "Previous symbol" },
     },
   },
 }

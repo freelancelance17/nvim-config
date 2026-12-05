@@ -77,11 +77,14 @@ Leader is `<Space>`, local-leader is `,`.
 |-----|--------|
 | `<C-p>` / `<leader>fs` | find files / live grep |
 | `\\` | focus file tree |
-| `<C-t>` / `<leader>ft` / `t` | docked terminal / floating terminal |
+| `<C-t>` / `<leader>ft` | docked terminal / floating terminal |
 | `K` | LSP hover (Rust: hover actions) |
-| `gd` `gr` `gi` | LSP definition / references / implementation |
+| `gd` / `gD` | LSP definition / declaration |
+| `grr` `gri` `grt` | references / implementation / type definition (Neovim defaults) |
+| `grn` / `gra` / `gO` | rename / code action / document symbols (Neovim defaults) |
 | `<leader>cs` / `<leader>cl` | symbols / LSP refs (Trouble) |
 | `<leader>xx` | diagnostics (Trouble) |
+| `]o` / `[o` | next / previous symbol (Trouble) |
 | `]r` / `[r` | jump between references (snacks.words) |
 | `<leader>w` / `<leader>q` | save / close buffer (keeps layout) |
 | `<leader>gd` / `<leader>go` | Diffview / open in browser |

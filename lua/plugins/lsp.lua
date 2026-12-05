@@ -138,17 +138,19 @@ return {
 
       -- ── Global LSP keymaps ─────────────────────────────────────────────────
       -- (Rust gets its own overrides in rust.lua on_attach, e.g. K → hover actions)
+      --
+      -- Most LSP keys are Neovim's own defaults (0.11+), so they aren't set here:
+      --   grn rename   gra code action   grr references   gri implementation
+      --   grt type definition   grx run codelens   gO document symbols
+      --   K hover   <C-s> signature help (insert mode)
+      -- The old custom maps fought those defaults. A plain `gr` made every `gr`
+      -- press wait 'timeoutlen' to rule out grn/gra/..., and gi / gt / gw
+      -- replaced built-ins (resume insert, next tab page, format keeping cursor).
       local opts = { noremap = true, silent = true }
       vim.keymap.set("n", "gd", vim.lsp.buf.definition, opts)
       vim.keymap.set("n", "gD", vim.lsp.buf.declaration, opts)
-      vim.keymap.set("n", "gi", vim.lsp.buf.implementation, opts)
-      vim.keymap.set("n", "gw", vim.lsp.buf.document_symbol, opts)
       vim.keymap.set("n", "gW", vim.lsp.buf.workspace_symbol, opts)
-      vim.keymap.set("n", "gr", vim.lsp.buf.references, opts)
-      vim.keymap.set("n", "gt", vim.lsp.buf.type_definition, opts)
       vim.keymap.set("n", "K", function() vim.lsp.buf.hover() end, opts)
-      vim.keymap.set("n", "<leader>af", vim.lsp.buf.code_action, opts)
-      vim.keymap.set("n", "<leader>rn", vim.lsp.buf.rename, opts)
 
       -- ── Auto-open Trouble panels ─────────────────────────────────────────────
       -- Open the diagnostics/symbols panels when an LSP attaches, but only if a
