@@ -13,10 +13,14 @@ return {
   {
     "seblyng/roslyn.nvim",
     ft = { "cs" },
-    opts = {
-      config = {
-        capabilities = require("blink.cmp").get_lsp_capabilities(),
-
+    config = function()
+      -- Server settings go through vim.lsp.config("roslyn", ...). Current
+      -- roslyn.nvim no longer reads a `config = {...}` setup option, so the old
+      -- opts.config table (and every setting in it) was silently ignored.
+      -- Called before setup(), which merges its own file-watching capability
+      -- into the same "roslyn" config. Completion capabilities come from
+      -- blink.cmp's global vim.lsp.config("*") (see lsp.lua).
+      vim.lsp.config("roslyn", {
         on_attach = function(client, bufnr)
           vim.lsp.inlay_hint.enable(true, { bufnr = bufnr })
         end,
@@ -50,7 +54,8 @@ return {
             dotnet_provide_regex_completions = true,
           },
         },
-      },
-    },
+      })
+      require("roslyn").setup({})
+    end,
   },
 }

@@ -3,24 +3,11 @@ if not require("features").plugins.lsp then return {} end
 return {
   {
     "neovim/nvim-lspconfig",
-    -- nvim 0.12: patch deprecated client.request dot-calls in bundled server configs
-    build = function()
-      local base = vim.fn.stdpath("data") .. "/lazy/nvim-lspconfig/lua/lspconfig/configs/"
-      local files = {
-        base .. "rust_analyzer.lua",
-        base .. "pyright.lua",
-      }
-      for _, path in ipairs(files) do
-        local ok, lines = pcall(vim.fn.readfile, path)
-        if ok then
-          local content = table.concat(lines, "\n")
-          local patched = content:gsub("client%.request%(", "client:request(")
-          if patched ~= content then
-            vim.fn.writefile(vim.split(patched, "\n"), path)
-          end
-        end
-      end
-    end,
+    -- No build patch: the old one fixed client.request dot-calls in lspconfig's
+    -- legacy lua/lspconfig/configs/{pyright,rust_analyzer}.lua, but neither is
+    -- used through lspconfig any more (rustaceanvim owns rust-analyzer, and
+    -- pyright is excluded below in favour of basedpyright). vim.lsp.config reads
+    -- lspconfig's lsp/*.lua files instead, which need no patching.
     dependencies = {
       "saghen/blink.cmp",
       {
@@ -56,7 +43,9 @@ return {
         },
       })
 
-      local capabilities = require("blink.cmp").get_lsp_capabilities()
+      -- No capabilities here: blink.cmp (1.x, nvim 0.11+) merges its completion
+      -- capabilities into vim.lsp.config("*") itself (blink.cmp/plugin/blink-cmp.lua),
+      -- so every server configured with vim.lsp.config gets them automatically.
 
       -- ── basedpyright ───────────────────────────────────────────────────────
       -- Primary Python LSP: type checking, completions, go-to-def, hover.
@@ -66,7 +55,6 @@ return {
       -- Install with `:MasonInstall basedpyright`. Replaces the old pyright +
       -- jedi_language_server pairing (jedi was redundant with pyright's completions).
       vim.lsp.config.basedpyright = {
-        capabilities = capabilities,
         on_attach = function(client, bufnr)
           -- Enable inlay hints per-buffer (mirrors the Rust setup)
           vim.lsp.inlay_hint.enable(true, { bufnr = bufnr })
@@ -93,17 +81,17 @@ return {
       }
 
       -- ── Ruff ───────────────────────────────────────────────────────────────
-      -- Fast linter + formatter. Only runs if ruff is installed
-      -- (`pip install ruff` or `mason install ruff`).
+      -- Fast linter + formatter, via ruff's built-in `ruff server` (installed
+      -- through Mason: `:MasonInstall ruff`). No settings block: the server finds
+      -- pyproject.toml / ruff.toml itself. The old `format.args` / `lint.args` /
+      -- `organize_imports` keys belonged to the retired ruff-lsp and were silently
+      -- ignored by `ruff server`.
       vim.lsp.config.ruff = {
-        settings = {
-          ruff = {
-            format = { args = { "--config", "pyproject.toml" } },
-            lint = { args = {} },
-            organize_imports = true,
-          },
-        },
         on_attach = function(client, bufnr)
+          -- basedpyright gives the real hover (types + docs); ruff's hover only
+          -- explains noqa codes, and two hover providers means two answers on K.
+          client.server_capabilities.hoverProvider = false
+
           -- Use client:supports_method (colon) — dot-call is deprecated in nvim 0.12
           if client:supports_method("textDocument/formatting") then
             -- Guard with a named group so reattach doesn't register duplicates
@@ -114,12 +102,13 @@ return {
               group = group,
               buffer = bufnr,
               callback = function()
-                vim.lsp.buf.format({ bufnr = bufnr })
+                -- id = ruff's client only, so no other attached server can
+                -- ever be picked as the formatter for Python.
+                vim.lsp.buf.format({ bufnr = bufnr, id = client.id })
               end,
             })
           end
         end,
-        capabilities = capabilities,
       }
 
       -- ── TypeScript ─────────────────────────────────────────────────────────

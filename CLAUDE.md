@@ -15,8 +15,8 @@ When a plugin genuinely needs a source-level patch (e.g. fixing a deprecated
 plugin spec's `build` hook so the patch is reproducible and lives in this repo. See
 the existing examples:
 
-- `lua/plugins/lsp.lua` — patches bundled lspconfig server files
 - `lua/plugins/editor.lua` — patches `trouble.nvim`'s lsp source
+- `lua/plugins/rust.lua` — patches `nvim-nio`'s lsp module
 - `lua/plugins/cmp.lua` — (historical) patched a cmp source
 
 Prefer real configuration over patching: plugin `opts`/`config`, `vim.lsp.config`,
